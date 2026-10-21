@@ -106,7 +106,9 @@
     of every intake screen says so; when the feature is on you see it named, and
     when it's off nothing goes anywhere. Turning the switch off stops this.
     Only the ingredients and instructions text are sent &mdash; never your
-    photos, your history, or what the picker has learned.</li>
+    photos, your history, or what the picker has learned. The request is routed
+    only to model providers that <strong>do not keep your data and do not train
+    on it</strong> (see "Where the AI requests go" below).</li>
     <li><strong>Ask Mallet about this page (optional, off by default)</strong>
     &mdash; if you turn on "Mallet's answers" in Data and give the app your own
     OpenRouter key, then tap <strong>Ask Mallet</strong> on any page, the app
@@ -154,16 +156,6 @@
     <strong>Both</strong> models are routed by the same instruction above &mdash;
     providers that do not collect your data and do not train on it &mdash; so the
     privacy promise does not change when the fallback is used.</li>
-    <li><strong>"Ask Mallet" (optional, user-initiated)</strong> &mdash; if you
-    tap it, the app assembles a plain-text handoff: the recipe you are looking
-    at, an aggregate taste summary (what this kitchen picks &mdash; counts and
-    tendencies only, never names, dates, or your dinner history), and the
-    question you typed. It goes through the Android share sheet to the app
-    <strong>you</strong> pick (for example Muse, by Meta) &mdash; exactly the
-    text the preview shows before you tap Share, and nothing else. There is no
-    API, no account and no server: nothing is sent unless you tap Share, and
-    Muse does not need to be installed for the feature to work. A Chatty/Quiet
-    switch in Settings hides the feature entirely.</li>
     <li><strong>"Copy Mallet for Muse" (optional, user-initiated)</strong> &mdash;
     this button puts <strong>Mallet's knowledge and this kitchen's rules</strong>
     on your device's clipboard: the app's guide, every page of the app, and the
@@ -177,8 +169,17 @@
     it. It is the app's whole lawful way to make Mallet a Muse agent: Meta's
     Gadget SDK has no Android SDK, every one of its API endpoints is scoped to a
     paired device, and its terms forbid using it in a commercial app &mdash; so
-    the app never calls Muse and never holds a Muse credential. The invite code
-    travels with the kit, so the referral does too.</li>
+    the app never calls Muse and never holds a Muse credential.</li>
+    <li><strong>"Ask Mallet" (optional, user-initiated)</strong> &mdash; if you
+    tap it, the app assembles a plain-text handoff: the recipe you are looking
+    at, an aggregate taste summary (what this kitchen picks &mdash; counts and
+    tendencies only, never names, dates, or your dinner history), and the
+    question you typed. It goes through the Android share sheet to the app
+    <strong>you</strong> pick (for example Muse, by Meta) &mdash; exactly the
+    text the preview shows before you tap Share, and nothing else. There is no
+    API, no account and no server: nothing is sent unless you tap Share, and
+    Muse does not need to be installed for the feature to work. A Chatty/Quiet
+    switch in Settings hides the feature entirely.</li>
     <li><strong>Android platform backup</strong> is configured to exclude
     everything this app stores, so the platform does not copy it to your Google
     account. This is narrower than "backup is switched off", and it is the
@@ -196,7 +197,7 @@
   </blockquote>
 
   <blockquote class="note">
-    <p><strong>Updated 2026-10-21.</strong> This page now discloses the in-app
+    <p><strong>Corrected 2026-10-21.</strong> This page now discloses the in-app
     <strong>Ask Mallet</strong> model answers (page context, your question, your
     kitchen's dietary rules and a few counts, sent only when you tap and only
     with your own key), the provider pin that makes the routing promise a
