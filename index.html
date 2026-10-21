@@ -29,7 +29,7 @@
 <div class="wrap">
   <h1>Dinner Truce</h1>
   <div class="rule"><span></span></div>
-  <p class="updated">Privacy Policy &middot; Last updated: October 10, 2026</p>
+  <p class="updated">Privacy Policy &middot; Last updated: October 21, 2026</p>
 
   <div class="short">
     <p><strong>The short version:</strong> Dinner Truce has no accounts, no
@@ -53,8 +53,11 @@
   </blockquote>
 
   <h2>What we collect</h2>
-  <p>Nothing. Dinner Truce has no servers and no accounts, and we receive no data
-  from your use of the app.</p>
+  <p><strong>Nothing reaches us.</strong> Dinner Truce has no servers and no
+  accounts, and we receive no data from your use of the app. The app itself does
+  send data to the third parties named below when you use the optional ad or AI
+  features, and the clipboard hand-off is yours to trigger; those are declared in
+  full.</p>
 
   <h2>What stays on your phone</h2>
   <ul>
@@ -104,6 +107,53 @@
     when it's off nothing goes anywhere. Turning the switch off stops this.
     Only the ingredients and instructions text are sent &mdash; never your
     photos, your history, or what the picker has learned.</li>
+    <li><strong>Ask Mallet about this page (optional, off by default)</strong>
+    &mdash; if you turn on "Mallet's answers" in Data and give the app your own
+    OpenRouter key, then tap <strong>Ask Mallet</strong> on any page, the app
+    sends <strong>that page's description, the question you typed (up to 2,000
+    characters), your kitchen's dietary rules (for example "No dairy, No
+    gluten"), and a few counts about what your kitchen keeps cooking</strong> to
+    OpenRouter, and shows you the reply. Those are health-adjacent facts and
+    your own words, so they are named here rather than left in the fine print.
+    What is <strong>not</strong> sent: your recipe names, your collection names,
+    your photos, your history entries, your name, your dates, and the key itself
+    &mdash; the key is stored encrypted on your device and is never written into
+    a backup. The feature is off until you turn it on, the sheet says what it
+    sends before you send it, every answer is labeled as AI made in the cloud,
+    and turning the switch off stops it completely. The request is routed only to
+    model providers that <strong>do not keep your data and do not train on
+    it</strong> (see "Where the AI requests go" below).</li>
+    <li><strong>Where the AI requests go (routing)</strong> &mdash; when either AI
+    feature sends a request, it asks OpenRouter to route it <strong>only to model
+    providers that do not collect your data and do not train on it</strong>. That
+    is a routing instruction on the request itself, not a hope: OpenRouter's
+    documented default is the opposite &mdash; it will use providers that store
+    prompts and may train on them. On top of that, the app only names a model
+    whose <strong>every</strong> serving provider keeps nothing, and it
+    <strong>names the providers it verified in the request itself</strong>
+    &mdash; OpenRouter refuses any other provider, so a provider added later
+    cannot serve this app without an app update. The promise therefore does not
+    depend on the routing instruction being read generously. Two honest caveats.
+    OpenRouter itself keeps request metadata (token counts, latency) and, if you
+    turn on logging in your own OpenRouter account, your prompts and replies too
+    &mdash; that setting is yours, in your account, not in this app. And if no
+    compliant provider can serve a request, the app says so and shows no answer,
+    rather than quietly sending your data somewhere that keeps it. The app ships
+    a check that re-measures this against OpenRouter's live provider list, so the
+    promise is verified rather than asserted.</li>
+    <li><strong>What an AI answer can cost (routing, continued)</strong> &mdash;
+    the app names <strong>two</strong> models and tries them in order. The first
+    is a <strong>free</strong> one, so a key with no credits at all still works.
+    The second, used when the first is busy, is a <strong>paid</strong> model
+    &mdash; and if your OpenRouter key has credits, an answer is billed to it:
+    about <strong>a fraction of a cent</strong> each (measured: $0.00008 per
+    answer; the worst case, a full-length answer, is about a tenth of a cent).
+    If your key has no credits, the app falls back to asking the free model again
+    and, if that is busy too, tells you plainly instead of showing an answer. The
+    screen where you paste the key says this before you use it.
+    <strong>Both</strong> models are routed by the same instruction above &mdash;
+    providers that do not collect your data and do not train on it &mdash; so the
+    privacy promise does not change when the fallback is used.</li>
     <li><strong>"Ask Mallet" (optional, user-initiated)</strong> &mdash; if you
     tap it, the app assembles a plain-text handoff: the recipe you are looking
     at, an aggregate taste summary (what this kitchen picks &mdash; counts and
@@ -114,6 +164,21 @@
     API, no account and no server: nothing is sent unless you tap Share, and
     Muse does not need to be installed for the feature to work. A Chatty/Quiet
     switch in Settings hides the feature entirely.</li>
+    <li><strong>"Copy Mallet for Muse" (optional, user-initiated)</strong> &mdash;
+    this button puts <strong>Mallet's knowledge and this kitchen's rules</strong>
+    on your device's clipboard: the app's guide, every page of the app, and the
+    same memory block the app's own model receives (your kitchen's dietary rules,
+    your household's size, the cuisines and proteins you keep cooking, the
+    cuisines you have ruled out, and counts &mdash; never a recipe name, a
+    collection name, a photo, a history entry, your name or your dates).
+    <strong>The app does not send any of it.</strong> It copies text, and the
+    button says so on the screen: pasting it into Muse sends it to
+    <strong>Meta</strong>, and Muse's own privacy policy and terms then apply to
+    it. It is the app's whole lawful way to make Mallet a Muse agent: Meta's
+    Gadget SDK has no Android SDK, every one of its API endpoints is scoped to a
+    paired device, and its terms forbid using it in a commercial app &mdash; so
+    the app never calls Muse and never holds a Muse credential. The invite code
+    travels with the kit, so the referral does too.</li>
     <li><strong>Android platform backup</strong> is configured to exclude
     everything this app stores, so the platform does not copy it to your Google
     account. This is narrower than "backup is switched off", and it is the
@@ -128,6 +193,17 @@
     explicitly stripped so it can never become a recipe name. Advertising a
     capability the app does not have is the same kind of error as hiding one it
     does.</p>
+  </blockquote>
+
+  <blockquote class="note">
+    <p><strong>Updated 2026-10-21.</strong> This page now discloses the in-app
+    <strong>Ask Mallet</strong> model answers (page context, your question, your
+    kitchen's dietary rules and a few counts, sent only when you tap and only
+    with your own key), the provider pin that makes the routing promise a
+    request-level constraint, and the <strong>Copy Mallet for Muse</strong>
+    clipboard hand-off. The previous version described Ask Mallet only as an
+    OS-share handoff, which stopped being the whole story when the in-app model
+    answers shipped.</p>
   </blockquote>
 
   <h2>Recipe data and allergen checks</h2>
@@ -198,7 +274,7 @@
     reminder you set.</li>
     <li><strong>Internet</strong> &mdash; to load the recipe photographs
     described above, for the optional rewarded ads (Google AdMob), and if you
-    enable it, AI autofill.</li>
+    enable them, AI autofill and Mallet's answers.</li>
     <li><strong>Advertising ID</strong> &mdash; declared by Google's ad SDK so
     rewarded ads can be measured and so you can be shown a consent form where
     one is required. It is only ever used for that; if you decline ads it is not
